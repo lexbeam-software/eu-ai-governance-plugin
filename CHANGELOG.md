@@ -2,6 +2,10 @@
 
 All notable changes are documented here.
 
+## [1.2.3] - 2026-12-04
+
+- Fixed documentation and example links when the README is displayed on Lawve. The links open the corresponding files in the published 1.2.2 release.
+
 ## [1.2.2] - 2026-11-18
 
 ### Changed

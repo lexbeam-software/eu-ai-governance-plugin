@@ -1,6 +1,6 @@
 # EU AI Governance Plugin
 
-![Version](https://img.shields.io/badge/version-1.2.2-blue)
+![Version](https://img.shields.io/badge/version-1.2.3-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-green)
 ![EU AI Act](https://img.shields.io/badge/legal%20baseline-6%20Aug%202026%20%C2%B7%20standards%2020%20Oct%202026-purple)
 ![Platform](https://img.shields.io/badge/platform-Claude%20Code%20%2B%20Cowork-black)
@@ -21,7 +21,7 @@ Source-grounded EU AI Act governance for European in-house legal, compliance, pr
 - Fact-specific DACH escalation instead of treating Germany, Austria, and Switzerland as one legal regime
 - Deterministic validation of manifests, links, versions, legal anchors, and stale-law regressions
 
-The project supports professional judgment. It does not certify compliance or replace legal advice. See [LEGAL-DISCLAIMER.md](LEGAL-DISCLAIMER.md).
+The project supports professional judgment. It does not certify compliance or replace legal advice. See [LEGAL-DISCLAIMER.md](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/v1.2.2/LEGAL-DISCLAIMER.md).
 
 ## Install in Claude Code
 
@@ -37,7 +37,7 @@ Then run:
 /eu-ai-governance:classify-ai-risk <system description>
 ```
 
-Requires Claude Code or Cowork with plugin support. The embedded workflow content has no package dependency. Connected MCP services are optional and may process selected context under their own terms; see [CONNECTORS.md](CONNECTORS.md).
+Requires Claude Code or Cowork with plugin support. The embedded workflow content has no package dependency. Connected MCP services are optional and may process selected context under their own terms; see [CONNECTORS.md](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/v1.2.2/CONNECTORS.md).
 
 ## Install in Cowork
 
@@ -45,7 +45,7 @@ Requires Claude Code or Cowork with plugin support. The embedded workflow conten
 2. In Claude, open **Settings → Plugins → Add → Create plugin → Upload a plugin**.
 3. Upload the ZIP and start with `/eu-ai-governance:ai-act-status`.
 
-Verify that the uploaded package shows version `1.2.2`, Apache 2.0, the 6 August 2026 legal baseline, and the 20 October 2026 review of standards and guidance. Do not upload the stale Lawve v1 package.
+Verify that the uploaded package shows version `1.2.3`, Apache 2.0, the 6 August 2026 legal baseline, and the 20 October 2026 review of standards and guidance. Do not upload the stale Lawve v1 package.
 
 ## Commands
 
@@ -71,7 +71,7 @@ Verify that the uploaded package shows version `1.2.2`, Apache 2.0, the 6 August
 
 ## Source-grounding model
 
-The plugin follows [a documented legal source protocol](references/LEGAL-SOURCE-PROTOCOL.md):
+The plugin follows [a documented legal source protocol](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/v1.2.2/references/LEGAL-SOURCE-PROTOCOL.md):
 
 1. Use the Lexbeam EU AI Act MCP when available.
 2. Use the MCP summary and official URL to locate the decisive provision, then read the complete official text before stating a prohibition, exception, duty, deadline, or negative legal conclusion.
@@ -107,15 +107,15 @@ The 2027 and 2028 dates are enacted, unconditional calendar dates. They are not 
 
 The examples are fictional demonstrations, not current vendor findings or legal opinions:
 
-- [HR resume screening classification](examples/classify-ai-risk-hr-screening.md)
-- [AI assistant vendor assessment](examples/assess-ai-vendor-chatgpt-enterprise.md)
-- [Customer churn DPIA](examples/run-dpia-customer-churn-prediction.md)
+- [HR resume screening classification](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/v1.2.2/examples/classify-ai-risk-hr-screening.md)
+- [AI assistant vendor assessment](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/v1.2.2/examples/assess-ai-vendor-chatgpt-enterprise.md)
+- [Customer churn DPIA](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/v1.2.2/examples/run-dpia-customer-churn-prediction.md)
 
 ## Validate a contribution
 
 The contributor checks live on the [`tools` branch](https://github.com/lexbeam-software/eu-ai-governance-plugin/tree/tools), which explains how to run them against a checkout of `main`. The `Validate plugin` workflow runs them on every push and pull request.
 
-The validator checks component structure, versions, links, license presence, MCP configuration, exact legal anchors, and known stale-law phrases. Legal review remains necessary for substantive changes; use the [protected legal claim matrix](references/LEGAL-CLAIM-MATRIX.md). Maintainers should also complete the [distribution checklist](DISTRIBUTION-CHECKLIST.md) before publishing.
+The validator checks component structure, versions, links, license presence, MCP configuration, exact legal anchors, and known stale-law phrases. Legal review remains necessary for substantive changes; use the [protected legal claim matrix](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/v1.2.2/references/LEGAL-CLAIM-MATRIX.md). Maintainers should also complete the [distribution checklist](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/v1.2.2/DISTRIBUTION-CHECKLIST.md) before publishing.
 
 ## Distribution and version integrity
 
@@ -134,12 +134,12 @@ What the plugin runs and sends:
   statelessly: it stores no tool arguments or results, sets no cookies and runs no analytics. It is hosted
   by Railway. Privacy policy: [PRIVACY.md](https://github.com/lexbeam-software/eu-ai-act-mcp/blob/main/PRIVACY.md).
 - Nothing else leaves your session through the plugin. Organisational sources such as Slack or Microsoft 365
-  are never connected by the plugin; see [CONNECTORS.md](CONNECTORS.md).
+  are never connected by the plugin; see [CONNECTORS.md](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/v1.2.2/CONNECTORS.md).
 - Keep personal, confidential and privileged information out of tool arguments; the tools do not need it.
   Without the connection the skills work from their embedded references, and nothing reaches Lexbeam.
 
 ## License and attribution
 
-Apache License 2.0. See [LICENSE](LICENSE). Built and maintained by [Lexbeam Software](https://lexbeam.com), led by Werner Plutat. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+Apache License 2.0. See [LICENSE](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/v1.2.2/LICENSE). Built and maintained by [Lexbeam Software](https://lexbeam.com), led by Werner Plutat. See [CONTRIBUTING.md](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/v1.2.2/CONTRIBUTING.md) and [SECURITY.md](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/v1.2.2/SECURITY.md).
 
 The plugin can work standalone or alongside Anthropic’s public knowledge-work plugins. It is not affiliated with or endorsed by Anthropic.
