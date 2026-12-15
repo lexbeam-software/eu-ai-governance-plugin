@@ -2,6 +2,24 @@
 
 All notable changes are documented here.
 
+## [1.2.4] - 2026-12-15
+
+### Removed
+
+- The two listing images in `assets/` (icon and logo) and the `icon` field in `.claude-plugin/plugin.json`.
+  Since December 2026 Anthropic's plugin directory refuses every update of a plugin that ships an image or font,
+  unless the organisation is Verified, and a version change alone already counts as a change. The listing icon is
+  managed in the directory's portal; Claude Code does not read the `icon` field
+- The root `plugin.json` and `mcp.json`, the OpenAI variant of the manifest and MCP configuration. Anthropic's
+  directory ignores them, and they were the only files that pointed at `assets/`. They live on the `tools` branch
+  under `openai/`, with the two images in `openai/assets/`, and the OpenAI package is built from there
+
+### Changed
+
+- The contributor check on `tools` fails when `main` gains an image or font file, a root `plugin.json` or
+  `mcp.json`, or an `icon` field in `.claude-plugin/plugin.json`
+- Skills, commands, references and the MCP connection are unchanged
+
 ## [1.2.3] - 2026-12-04
 
 - Fixed documentation and example links when the README is displayed on Lawve. The links open the corresponding files in the published 1.2.2 release.
