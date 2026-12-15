@@ -6,6 +6,12 @@ organisations. The plugin itself ships no scripts and runs none on your machine.
 images or fonts: the directory refuses every update of a plugin that carries one (seen 15 December 2026), and the
 listing icon is managed in the directory's portal.
 
+Since 1.2.5 this branch also holds the documents for maintainers and contributors: `CHANGELOG.md`,
+`CONTRIBUTING.md` and `DISTRIBUTION-CHECKLIST.md`. The directory screens the text of every file in a plugin on
+every release, and these three are not for Claude, so they moved here from `main`. `validate.mjs` reads the
+changelog from here for the version check: add the entry for a new version on this branch before raising the
+version on `main`.
+
 ## Run the checks
 
 From a checkout of `main`, with this branch checked out next to it:

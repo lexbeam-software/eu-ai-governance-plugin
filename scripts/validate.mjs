@@ -1,8 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { fileURLToPath } from "node:url";
 
 const root = process.cwd();
+// The tools checkout this script runs from: it holds the changelog and the contributor documents.
+const toolsRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const failures = [];
 const passes = [];
 
@@ -31,7 +34,9 @@ const marketplace = JSON.parse(read(".claude-plugin/marketplace.json"));
 const mcp = JSON.parse(read(".mcp.json"));
 
 check("plugin name", plugin.name === "eu-ai-governance");
-check("version alignment", read("README.md").includes(`version-${plugin.version}`) && read("CHANGELOG.md").includes(`## [${plugin.version}]`));
+// Since 1.2.5 the changelog lives on tools, next to this script; main holds the plugin only.
+const changelog = fs.readFileSync(path.join(toolsRoot, "CHANGELOG.md"), "utf8");
+check("version alignment", read("README.md").includes(`version-${plugin.version}`) && changelog.includes(`## [${plugin.version}]`));
 check("marketplace source", marketplace.plugins?.[0]?.source === "./");
 check("license metadata", plugin.license === "Apache-2.0" && marketplace.plugins?.[0]?.license === "Apache-2.0");
 check("license file", fs.existsSync(path.join(root, "LICENSE")) && read("LICENSE").includes("Apache License"));
@@ -116,6 +121,11 @@ for (const file of textFiles.filter((item) => item.endsWith(".md"))) {
   const text = read(file);
   const links = [...text.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)].map((match) => match[1]);
   for (const target of links) {
+    const onTools = target.match(/^https:\/\/github\.com\/lexbeam-software\/eu-ai-governance-plugin\/(?:blob|tree)\/tools(?:\/([^#?]*))?/);
+    if (onTools) {
+      check(`${file} link ${target}`, fs.existsSync(path.join(toolsRoot, decodeURIComponent(onTools[1] ?? ""))));
+      continue;
+    }
     if (/^(https?:|mailto:|#)/.test(target)) continue;
     const clean = decodeURIComponent(target.split("#")[0]);
     check(`${file} link ${target}`, fs.existsSync(path.resolve(root, path.dirname(file), clean)));
