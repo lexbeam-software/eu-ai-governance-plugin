@@ -2,8 +2,9 @@
 # Builds the OpenAI Plugins Directory package from a checkout of main.
 # Usage, from the tools checkout: sh scripts/build-openai-zip.sh /path/to/main-checkout [output-dir]
 # OPENAI_DRAFT=1 builds a -draft ZIP without the demo URL, for testing before the recording exists.
-# main stays the Claude plugin. This script takes its skills, references, assets and legal files,
-# adds the OpenAI manifest and MCP config from openai/, sets the version from main and zips the result.
+# main stays the Claude plugin and ships no images. This script takes its skills, references and legal
+# files, adds the OpenAI manifest, MCP config and listing images from openai/, sets the version from main
+# and zips the result.
 set -eu
 main=$(cd "$1" && pwd)
 out=$(mkdir -p "${2:-dist}" && cd "${2:-dist}" && pwd)
@@ -13,9 +14,10 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 pkg="$stage/eu-ai-governance"
 mkdir -p "$pkg"
-for item in skills references assets LICENSE LEGAL-DISCLAIMER.md; do
+for item in skills references LICENSE LEGAL-DISCLAIMER.md; do
   cp -R "$main/$item" "$pkg/"
 done
+cp -R "$tools/openai/assets" "$pkg/assets"
 cp "$tools/openai/mcp.json" "$pkg/mcp.json"
 node -e '
   const fs = require("fs");

@@ -23,29 +23,48 @@ function filesUnder(relative) {
   });
 }
 
+// In a git worktree .git is a file, in a clone a folder; neither is part of the plugin.
+const isGit = (file) => file === ".git" || file.startsWith(".git/");
+
 const plugin = JSON.parse(read(".claude-plugin/plugin.json"));
 const marketplace = JSON.parse(read(".claude-plugin/marketplace.json"));
 const mcp = JSON.parse(read(".mcp.json"));
-const agentPlugin = JSON.parse(read("plugin.json"));
 
 check("plugin name", plugin.name === "eu-ai-governance");
-check("version alignment", plugin.version === agentPlugin.version && read("README.md").includes(`version-${plugin.version}`) && read("CHANGELOG.md").includes(`## [${plugin.version}]`));
+check("version alignment", read("README.md").includes(`version-${plugin.version}`) && read("CHANGELOG.md").includes(`## [${plugin.version}]`));
 check("marketplace source", marketplace.plugins?.[0]?.source === "./");
-check("license metadata", plugin.license === "Apache-2.0" && marketplace.plugins?.[0]?.license === "Apache-2.0" && agentPlugin.license === "Apache-2.0");
+check("license metadata", plugin.license === "Apache-2.0" && marketplace.plugins?.[0]?.license === "Apache-2.0");
 check("license file", fs.existsSync(path.join(root, "LICENSE")) && read("LICENSE").includes("Apache License"));
 check("plugin MCP wrapper", typeof mcp.mcpServers === "object" && !Array.isArray(mcp.mcpServers));
 check("Lexbeam MCP", mcp.mcpServers?.["eu-ai-act"]?.type === "http" && mcp.mcpServers?.["eu-ai-act"]?.url === "https://mcp.lexbeam.com/mcp");
 check("only bundled MCP is Lexbeam", Object.keys(mcp.mcpServers ?? {}).join(",") === "eu-ai-act");
 
 // Anthropic's directory accepts scripts, programs and other restricted files only from Verified organisations.
-// The plugin branch therefore holds Markdown, text, JSON, YAML and PNG files only; the website lives on gh-pages
+// The plugin branch therefore holds Markdown, text, JSON and YAML files only; the website lives on gh-pages
 // and this check on the tools branch.
-const allowedFile = /\.(md|txt|json|ya?ml|png)$|(^|\/)(LICENSE|\.gitignore)$/;
-const shipped = filesUnder(".").filter((file) => !file.startsWith(".git/"));
+// Since 15 December 2026 the directory also refuses every update of a plugin that ships an image or font
+// (AUTO_REFUSED: "Remove every image and font, including the icon"), and a version bump already counts as a
+// change. So main ships no image or font, no icon field, and no root plugin.json or mcp.json (the OpenAI
+// variant, which pointed at the images); those live under openai/ on this branch.
+const allowedFile = /\.(md|txt|json|ya?ml)$|(^|\/)(LICENSE|\.gitignore)$/;
+const imageOrFontName = /\.(png|apng|jpe?g|gif|webp|avif|heic|heif|bmp|tiff?|ico|icns|svgz?|ttf|otf|ttc|woff2?|eot)$/i;
+const imageOrFontMagic = [
+  [0x89, 0x50, 0x4e, 0x47], [0xff, 0xd8, 0xff], [0x47, 0x49, 0x46, 0x38], [0x00, 0x00, 0x01, 0x00],
+  [0x77, 0x4f, 0x46, 0x46], [0x77, 0x4f, 0x46, 0x32], [0x4f, 0x54, 0x54, 0x4f], [0x00, 0x01, 0x00, 0x00]
+];
+const shipped = filesUnder(".").filter((file) => !isGit(file));
 for (const file of shipped) {
+  const head = fs.readFileSync(path.join(root, file)).subarray(0, 512);
+  const isWebp = head.subarray(0, 4).toString("latin1") === "RIFF" && head.subarray(8, 12).toString("latin1") === "WEBP";
   check(`allowed file type ${file}`, allowedFile.test(file));
-  check(`no shebang ${file}`, !fs.readFileSync(path.join(root, file)).subarray(0, 2).equals(Buffer.from("#!")));
+  check(`no shebang ${file}`, !head.subarray(0, 2).equals(Buffer.from("#!")));
+  check(`no image or font file ${file}`, !imageOrFontName.test(file) && !isWebp &&
+    !imageOrFontMagic.some((magic) => magic.every((byte, i) => head[i] === byte)) &&
+    !/^\s*(<\?xml[^>]*>\s*)?<svg[\s>]/i.test(head.toString("latin1")));
 }
+check("no root plugin.json", !fs.existsSync(path.join(root, "plugin.json")));
+check("no root mcp.json", !fs.existsSync(path.join(root, "mcp.json")));
+check("no icon in .claude-plugin/plugin.json", !Object.hasOwn(plugin, "icon"));
 check("no package manager file", !shipped.some((file) => /(^|\/)(package\.json|package-lock\.json|pnpm-workspace\.yaml|\.npmrc|bunfig\.toml|uv\.toml)$/.test(file)));
 
 const commands = filesUnder("commands").filter((file) => file.endsWith(".md"));
@@ -65,7 +84,7 @@ for (const file of skills) {
   check(`${file} source protocol`, text.includes("LEGAL-SOURCE-PROTOCOL.md"));
 }
 
-const textFiles = filesUnder(".").filter((file) => /\.(md|html|json)$/.test(file) && !file.startsWith(".git/"));
+const textFiles = filesUnder(".").filter((file) => /\.(md|html|json)$/.test(file) && !isGit(file));
 const corpus = textFiles.map((file) => `${file}\n${read(file)}`).join("\n");
 
 const forbidden = [
