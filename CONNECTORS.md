@@ -4,12 +4,10 @@ The plugin bundles one read-only legal source connection. Commands must disclose
 
 ## Lexbeam EU AI Act MCP
 
-- Endpoint: `https://mcp.lexbeam.com/mcp`
+- Endpoint: the remote Lexbeam server named in the plugin's MCP configuration
 - Authentication: none
 - Service version checked for this release: `1.7.3` (20 October 2026; adds the `euaiact://standards` resource)
-- Privacy policy: <https://github.com/lexbeam-software/eu-ai-act-mcp/blob/main/PRIVACY.md>
-- Package: `@lexbeam-software/eu-ai-act-mcp`
-- Repository: <https://github.com/lexbeam-software/eu-ai-act-mcp>
+- Privacy policy: the privacy policy of the open-source server, named in the plugin's listing
 
 Use it to classify systems, retrieve versioned article summaries with official EUR-Lex URLs, check deadlines and obligations, assess the Article 6(3) exception, and build Annex IV documentation checklists. From service version 1.7.3 the `euaiact://standards` resource lists the harmonised standards with an Official Journal reference and the status of Commission guidance; with an earlier service, use section 7 of the decision map. `euaiact_get_article` does not return the full provision; follow its official URL and read the complete text before making a negative legal claim or relying on exact wording. Record the MCP package or server version reported by the tool when available.
 
