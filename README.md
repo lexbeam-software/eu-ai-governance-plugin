@@ -1,6 +1,6 @@
 # EU AI Governance Plugin
 
-![Version](https://img.shields.io/badge/version-1.2.3-blue)
+![Version](https://img.shields.io/badge/version-1.2.4-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-green)
 ![EU AI Act](https://img.shields.io/badge/legal%20baseline-6%20Aug%202026%20%C2%B7%20standards%2020%20Oct%202026-purple)
 ![Platform](https://img.shields.io/badge/platform-Claude%20Code%20%2B%20Cowork-black)
@@ -126,7 +126,7 @@ GitHub releases are the source of truth. Before using a Lawve or other third-par
 What the plugin runs and sends:
 
 - Skills and commands are Markdown instructions for Claude. The plugin ships no hooks and runs no scripts on
-  your machine. The `main` branch holds Markdown, JSON and images only; the contributor check lives on the
+  your machine. The `main` branch holds Markdown, JSON and YAML only; the contributor check lives on the
   `tools` branch and the website on `gh-pages`.
 - The one bundled connection is the Lexbeam EU AI Act MCP at `https://mcp.lexbeam.com/mcp`, with no login.
   When Claude calls one of its tools, the tool arguments (for example a description of the AI system to
