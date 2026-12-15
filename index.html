@@ -987,7 +987,7 @@
     <div class="section-head">
       <div>
         <h2 class="section-title">Two commands, then start with your inventory.</h2>
-        <p class="section-sub">Use the two commands below in Claude Code. In Cowork, upload the validated release ZIP from Settings → Plugins → Add → Create plugin. The Lexbeam MCP connects when the plugin is enabled and receives tool arguments when invoked.</p>
+        <p class="section-sub">Add the plugin from Claude's plugin directory, or use the two commands below in Claude Code. In Cowork, upload the validated release ZIP from Settings → Plugins → Add → Create plugin. The Lexbeam MCP connects when the plugin is enabled and receives tool arguments when invoked.</p>
       </div>
     </div>
 
@@ -999,6 +999,13 @@
     <div class="install-block">
       <div class="cmd-line"><span class="prompt">$</span><span id="install-cmd-second">claude plugin install eu-ai-governance@lexbeam</span></div>
       <button class="copy-big" data-copy="#install-cmd-second">Copy</button>
+    </div>
+
+    <div class="install-note">
+      <b>Then run</b><span>/eu-ai-governance:ai-act-status, or /eu-ai-governance:classify-ai-risk with a description of the system.</span>
+      <b>In Cowork</b><span>Download the validated release ZIP from GitHub or the matching Lawve release. In Claude, open Settings → Plugins → Add → Create plugin → Upload a plugin, upload the ZIP and start with /eu-ai-governance:ai-act-status.</span>
+      <b>Check</b><span>The uploaded package shows the release version, Apache 2.0, the 6 August 2026 legal baseline and the 20 October 2026 review of standards and guidance. Do not upload the stale Lawve v1 package.</span>
+      <b>Requires</b><span>Claude Code or Cowork with plugin support. The embedded workflow content has no package dependency.</span>
     </div>
 
     <div class="install-note">
