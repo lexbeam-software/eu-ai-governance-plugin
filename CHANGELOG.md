@@ -21,7 +21,8 @@ All notable changes are documented here.
   endpoint is the one in the plugin's MCP configuration and the privacy policy the one in the plugin's listing;
   every rule is unchanged
 - LEGAL-DISCLAIMER.md and SECURITY.md: the official sources are cited by regulation number and CELEX number
-  instead of web addresses, and the issue tracker is named in plain words
+  instead of web addresses, and the issue tracker is named in plain words. SECURITY.md names the private
+  reporting address as the owner address in the plugin's marketplace entry instead of spelling it out
 - The contributor check on `tools` reads the changelog from `tools` for the version alignment and checks that
   links to files on the `tools` branch resolve
 - Skills, commands, references, examples and the MCP connection are unchanged
