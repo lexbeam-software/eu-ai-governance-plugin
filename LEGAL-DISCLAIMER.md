@@ -32,8 +32,8 @@ Apply data minimisation. Redact or pseudonymise materials where possible, follow
 
 ## Official sources
 
-- [Regulation (EU) 2024/1689, official EUR-Lex record](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
-- [Regulation (EU) 2026/1744, official EUR-Lex record](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1744)
-- [Consolidated EU AI Act used for this release, CELEX 02024R1689-20260727](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727)
+- Regulation (EU) 2024/1689, official EUR-Lex record, CELEX 32024R1689
+- Regulation (EU) 2026/1744, official EUR-Lex record, CELEX 32026R1744
+- Consolidated EU AI Act used for this release, CELEX 02024R1689-20260727
 
-Report suspected legal or technical errors through the repository’s [issue tracker](https://github.com/lexbeam-software/eu-ai-governance-plugin/issues).
+Report suspected legal or technical errors through the repository’s issue tracker on GitHub.
