@@ -1,7 +1,7 @@
 ---
 name: run-dpia
 description: Run a GDPR Article 35 DPIA for an AI system and coordinate it with any separate EU AI Act FRIA.
-argument-hint: "<system description, file, or source page> [language: en or de]"
+argument-hint: "system description, file, or source page; optional language en or de"
 ---
 
 # /eu-ai-governance:run-dpia

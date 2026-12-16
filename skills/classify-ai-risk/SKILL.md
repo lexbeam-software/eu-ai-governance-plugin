@@ -1,7 +1,7 @@
 ---
 name: classify-ai-risk
 description: Classify an AI system under the current EU AI Act and produce a cited, role-specific obligations and evidence plan.
-argument-hint: "<system description, file, or source page> [language: en or de]"
+argument-hint: "system description, file, or source page; optional language en or de"
 ---
 
 # /eu-ai-governance:classify-ai-risk

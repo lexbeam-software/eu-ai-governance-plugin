@@ -1,7 +1,7 @@
 ---
 name: assess-ai-vendor
 description: Assess an AI vendor relationship and produce evidence-backed risks, conditions, and contractual redlines.
-argument-hint: "<contract, DPA, terms, technical documents, source page, or pasted text> [language: en or de]"
+argument-hint: "contract, DPA, terms, technical documents, source page, or pasted text; optional language en or de"
 ---
 
 # /eu-ai-governance:assess-ai-vendor

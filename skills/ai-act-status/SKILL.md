@@ -1,7 +1,7 @@
 ---
 name: ai-act-status
 description: Assess EU AI Act readiness by actor, control domain, evidence, and operative deadline.
-argument-hint: "[inventory or evidence sources] [language: en or de]"
+argument-hint: "optional inventory or evidence sources; optional language en or de"
 ---
 
 # /eu-ai-governance:ai-act-status
