@@ -36,7 +36,10 @@ const mcp = JSON.parse(read(".mcp.json"));
 check("plugin name", plugin.name === "eu-ai-governance");
 // Since 1.2.5 the changelog lives on tools, next to this script; main holds the plugin only.
 const changelog = fs.readFileSync(path.join(toolsRoot, "CHANGELOG.md"), "utf8");
-check("version alignment", read("README.md").includes(`version-${plugin.version}`) && changelog.includes(`## [${plugin.version}]`));
+// Since 1.2.6 the README carries no badge images (the directory holds remote images in a plugin), so the version
+// is aligned between the manifest and the changelog on tools.
+check("version alignment", changelog.includes(`## [${plugin.version}]`));
+check("README without images", !/!\[[^\]]*\]\(/.test(read("README.md")) && !/<img\b/i.test(read("README.md")));
 check("marketplace source", marketplace.plugins?.[0]?.source === "./");
 check("license metadata", plugin.license === "Apache-2.0" && marketplace.plugins?.[0]?.license === "Apache-2.0");
 check("license file", fs.existsSync(path.join(root, "LICENSE")) && read("LICENSE").includes("Apache License"));
@@ -70,22 +73,31 @@ for (const file of shipped) {
 check("no root plugin.json", !fs.existsSync(path.join(root, "plugin.json")));
 check("no root mcp.json", !fs.existsSync(path.join(root, "mcp.json")));
 check("no icon in .claude-plugin/plugin.json", !Object.hasOwn(plugin, "icon"));
+// Since 1.2.6 the CI workflow lives on tools (ci/validate.yml); main ships no workflow, like the plugins that passed.
+check("no workflow on main", !shipped.some((file) => file.startsWith(".github/")));
 check("no package manager file", !shipped.some((file) => /(^|\/)(package\.json|package-lock\.json|pnpm-workspace\.yaml|\.npmrc|bunfig\.toml|uv\.toml)$/.test(file)));
 
-const commands = filesUnder("commands").filter((file) => file.endsWith(".md"));
+// Since 1.2.6 the six slash commands are skills with the same names (skills/<name>/SKILL.md), so each still runs
+// as /eu-ai-governance:<name>. Anthropic's directory checks plugins with commands more strictly than plugins
+// with skills only.
+const workflowSkills = ["ai-act-status", "assess-ai-vendor", "classify-ai-risk", "generate-evidence-pack", "review-ai-policy", "run-dpia"];
+const referenceSkills = ["ai-act-classification", "ai-act-compliance", "ai-vendor-assessment", "dpia-ai", "governance-documentation", "risk-management"];
 const skills = filesUnder("skills").filter((file) => file.endsWith("/SKILL.md"));
-check("six commands", commands.length === 6, String(commands.length));
-check("six skills", skills.length === 6, String(skills.length));
+check("no commands folder", !fs.existsSync(path.join(root, "commands")));
+check("twelve skills", skills.length === 12, String(skills.length));
+check("skill names", skills.map((file) => path.basename(path.dirname(file))).sort().join(",") ===
+  [...workflowSkills, ...referenceSkills].sort().join(","));
 
-for (const file of commands) {
-  const text = read(file);
-  check(`${file} frontmatter`, /^---\n(?=[\s\S]*?\n---\n)[\s\S]*?^description:\s*.+$[\s\S]*?^---$/m.test(text));
+for (const name of workflowSkills) {
+  const file = `skills/${name}/SKILL.md`;
+  const text = fs.existsSync(path.join(root, file)) ? read(file) : "";
+  check(`${file} frontmatter`, new RegExp(`^---\\nname: ${name}\\ndescription: .+\\nargument-hint: ".+"\\n---\\n\\n# /eu-ai-governance:${name}\\n`).test(text));
 }
 
-for (const file of skills) {
-  const text = read(file);
-  const expected = path.basename(path.dirname(file));
-  check(`${file} frontmatter`, new RegExp(`^---\\nname: ${expected}\\ndescription: .+\\n---\\n`).test(text));
+for (const name of referenceSkills) {
+  const file = `skills/${name}/SKILL.md`;
+  const text = fs.existsSync(path.join(root, file)) ? read(file) : "";
+  check(`${file} frontmatter`, new RegExp(`^---\\nname: ${name}\\ndescription: .+\\n---\\n`).test(text));
   check(`${file} source protocol`, text.includes("LEGAL-SOURCE-PROTOCOL.md"));
 }
 
@@ -116,6 +128,19 @@ const requiredAnchors = [
   "Article 4a", "This paragraph does not create any obligation", "2 December 2027", "2 August 2028"
 ];
 for (const anchor of requiredAnchors) check(`legal anchor ${anchor}`, corpus.includes(anchor));
+
+// The directory's text rule (16 December 2026): outside the README, LICENSE and the config files no file holds a
+// Markdown link, a web address, the words url, link or download, an option such as --lang, or a ${...} variable.
+// Files refer to each other in plain words that name the file and its folder.
+const configFile = /^(README\.md|LICENSE|\.claude-plugin\/(plugin|marketplace)\.json|\.mcp\.json)$/;
+const textRule = [
+  ["Markdown link", /\]\(/], ["web address", /:\/\/|www\./i], ["word url", /\burls?\b/i],
+  ["word link", /\blink/i], ["word download", /download/i], ["option syntax", /(^|[\s`"(\[])--[a-z]/im], ["variable", /\$\{/]
+];
+for (const file of shipped.filter((item) => /\.(md|txt|json|ya?ml)$/.test(item) && !configFile.test(item))) {
+  const text = read(file);
+  for (const [name, pattern] of textRule) check(`text rule ${file} ${name}`, !pattern.test(text));
+}
 
 for (const file of textFiles.filter((item) => item.endsWith(".md"))) {
   const text = read(file);

@@ -14,8 +14,14 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 pkg="$stage/eu-ai-governance"
 mkdir -p "$pkg"
-for item in skills references LICENSE LEGAL-DISCLAIMER.md; do
+for item in references LICENSE LEGAL-DISCLAIMER.md; do
   cp -R "$main/$item" "$pkg/"
+done
+# The six reference skills. The six workflow skills that replaced the Claude slash commands in 1.2.6 stay out,
+# as the commands did before.
+mkdir -p "$pkg/skills"
+for skill in ai-act-classification ai-act-compliance ai-vendor-assessment dpia-ai governance-documentation risk-management; do
+  cp -R "$main/skills/$skill" "$pkg/skills/"
 done
 cp -R "$tools/openai/assets" "$pkg/assets"
 cp "$tools/openai/mcp.json" "$pkg/mcp.json"

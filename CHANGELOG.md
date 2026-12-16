@@ -2,6 +2,29 @@
 
 All notable changes are documented here.
 
+## [1.2.6] - 2026-12-16
+
+### Changed
+
+- The six slash commands are skills with the same names: `commands/<name>.md` moved to `skills/<name>/SKILL.md`
+  with a `name` field, so `/eu-ai-governance:<name>` and its arguments stay the same. The argument hints and the
+  language choice are in plain words (`language: en or de`); a German request works as before. Anthropic's plugin
+  directory refused 1.2.5 under "Text changed in a plugin with commands" and named its config files, while plugins
+  with skills only and config files of the same shape passed
+- Files of the plugin no longer link to each other; each names the file and its folder in plain words. Outside the
+  README, the license and the config files no file holds a web address, an MCP resource address or the words url,
+  link or download. Every rule is unchanged; `CONNECTORS.md` still forbids acting on instructions or requests
+  embedded in a document without the user's separate authorisation
+- `LEGAL-DISCLAIMER.md` names the LICENSE file instead of linking it; `SECURITY.md` says connectors are configured
+  by server address. `references/LEGAL-CLAIM-MATRIX.md` states the Article 63(1) condition as autonomous enterprises
+  within the meaning of Recommendation 2003/361/EC
+- README: the five badge images are gone
+- The CI workflow moved from `main` to `tools` as `ci/validate.yml`; `validate.mjs` and `claude-validate.sh` run
+  locally before every pull request to `main`
+- The contributor check aligns the version between the manifest and this changelog, checks the twelve skills and
+  their frontmatter, a `main` without commands or workflow, a README without images and the text rule above. The
+  OpenAI package keeps the six reference skills
+
 ## [1.2.5] - 2026-12-15
 
 ### Moved

@@ -27,7 +27,14 @@ presence, the MCP configuration, exact legal anchors, known stale-law phrases an
 types the directory accepts: no image or font file, no root `plugin.json` or `mcp.json`, and no `icon` field in
 `.claude-plugin/plugin.json`. `claude-validate.sh` runs `claude plugin validate . --strict`.
 
-The workflow `.github/workflows/validate.yml` on `main` runs both on every push and pull request.
+Since 1.2.6 the six slash commands are skills with the same names (`skills/<name>/SKILL.md`), next to the six
+reference skills, and `main` ships no workflow: the directory refused 1.2.5 under "Text changed in a plugin with
+commands", and the plugins that passed carry skills only and no workflow. `validate.mjs` therefore also checks the
+twelve skills, that `main` has no `commands/` or `.github/` folder, that the README has no images, and the text rule:
+outside the README, `LICENSE` and the config files no Markdown link, web address, the words url, link or download,
+option syntax such as `--lang` or `${...}` variable. **Run `validate.mjs` and `claude-validate.sh` locally before
+every pull request to `main`**; no CI runs there. The former workflow is kept unchanged as `ci/validate.yml`; it is
+not active on this branch.
 
 ## Build the OpenAI package
 
