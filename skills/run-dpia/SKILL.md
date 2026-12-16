@@ -1,6 +1,7 @@
 ---
+name: run-dpia
 description: Run a GDPR Article 35 DPIA for an AI system and coordinate it with any separate EU AI Act FRIA.
-argument-hint: "<system description | file | URL> [--lang en|de]"
+argument-hint: "<system description, file, or source page> [language: en or de]"
 ---
 
 # /eu-ai-governance:run-dpia
@@ -16,10 +17,10 @@ Use the `dpia-ai` skill. This workflow supports the controller; it does not prov
 5. Build a people-centred risk register with inherent risk, measures, owner, evidence, due date, test method, and residual risk.
 6. If a DPO is designated, seek and record the DPO’s advice under Article 35(2). Do not require DPO approval as a universal GDPR rule.
 7. If high residual risk remains without mitigating measures, route to Article 36 prior consultation before processing.
-8. Assess Article 27 FRIA scope separately using the `ai-act-classification` skill and [legal source protocol](../references/LEGAL-SOURCE-PROTOCOL.md). Cross-reference overlap; do not treat one assessment as automatically replacing the other.
+8. Assess Article 27 FRIA scope separately using the `ai-act-classification` skill and the legal source protocol (`LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder). Cross-reference overlap; do not treat one assessment as automatically replacing the other.
 
 ## Output
 
 Produce a versioned DPIA with administrative details, trigger decision, processing and data-flow description, necessity and proportionality, risk register, measures, residual-risk decision, consultation record, controller decision record, review triggers, evidence index, and source note. Keep DPO advice separate from the controller decision.
 
-With `--lang de`, use idiomatic German, exact GDPR and EU AI Act citations, and explicit controller/DPO role separation.
+When the arguments ask for German (language de), use idiomatic German, exact GDPR and EU AI Act citations, and explicit controller/DPO role separation.

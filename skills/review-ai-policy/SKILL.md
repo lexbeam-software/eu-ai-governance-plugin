@@ -1,11 +1,12 @@
 ---
+name: review-ai-policy
 description: Review or draft an AI governance policy with current EU AI Act roles, controls, evidence, and escalation paths.
-argument-hint: "<policy file or text> [--draft] [--lang en|de]"
+argument-hint: "<policy file or text> [draft] [language: en or de]"
 ---
 
 # /eu-ai-governance:review-ai-policy
 
-Use the `ai-act-compliance` and `risk-management` skills. Follow [the legal source protocol](../references/LEGAL-SOURCE-PROTOCOL.md).
+Use the `ai-act-compliance` and `risk-management` skills. Follow the legal source protocol (`LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder).
 
 ## Workflow
 

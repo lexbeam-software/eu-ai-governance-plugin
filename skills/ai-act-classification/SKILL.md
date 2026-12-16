@@ -9,13 +9,13 @@ Support legal and compliance work; do not present the result as legal advice, ce
 
 ## Load the legal map
 
-Read [AI-ACT-DECISION-MAP.md](../../references/AI-ACT-DECISION-MAP.md) and follow [LEGAL-SOURCE-PROTOCOL.md](../../references/LEGAL-SOURCE-PROTOCOL.md) before classifying. Use the Lexbeam EU AI Act MCP when available:
+Read `AI-ACT-DECISION-MAP.md` and follow `LEGAL-SOURCE-PROTOCOL.md`, both in the `references` folder at the plugin root, two levels above this skill's folder, before classifying. Use the Lexbeam EU AI Act MCP when available:
 
 1. Call `euaiact_classify_system` with the known facts and structured signals.
 2. If Annex III may apply, call `euaiact_assess_art6_3_exception`; never auto-apply the exception.
 3. Call `euaiact_get_obligations` only for provider and deployer roles. Map duties for importers, distributors, authorised representatives, product manufacturers, and other actors from the complete official provisions.
 4. Call `euaiact_check_deadlines` for operative dates.
-5. Use `euaiact_get_article` to obtain the versioned summary and official URL, then read the complete official provision before stating a negative, exception, or prohibition. If the full text is inaccessible, label verification incomplete.
+5. Use `euaiact_get_article` to obtain the versioned summary and the official EUR-Lex source, then read the complete official provision before stating a negative, exception, or prohibition. If the full text is inaccessible, label verification incomplete.
 
 If MCP is unavailable, use the embedded decision map, disclose fallback mode, and mark current-law verification as required.
 

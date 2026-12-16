@@ -211,11 +211,11 @@ The processing purpose is specific: predict churn risk to enable proactive reten
 - [ ] Confirm SHAP integration feasibility with current XGBoost pipeline version
 
 ### Evidence and references
-- Model card: Data Science wiki (internal link)
+- Model card: Data Science wiki (internal page)
 - dbt lineage graph: Analytics repository
 - HubSpot DPA: Legal drive, vendor contracts folder
 - BigQuery DPA: Google Cloud console, compliance section
-- Privacy policy (current version): Website footer link
+- Privacy policy (current version): Website footer
 
 ---
 
