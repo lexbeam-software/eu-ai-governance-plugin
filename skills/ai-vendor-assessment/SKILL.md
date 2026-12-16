@@ -9,7 +9,7 @@ Assess the actual service, intended use, contract, DPA, technical material, and 
 
 When the file is incomplete, produce a provisional evidence matrix and `hold pending evidence` recommendation rather than inventing terms or withholding all analysis.
 
-Follow [LEGAL-SOURCE-PROTOCOL.md](../../references/LEGAL-SOURCE-PROTOCOL.md). Use the Lexbeam EU AI Act MCP to validate classification, actor duties, deadlines, Article 6(3), and decisive articles.
+Read and follow `LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder. Use the Lexbeam EU AI Act MCP to validate classification, actor duties, deadlines, Article 6(3), and decisive articles.
 
 ## Establish roles and use case
 
@@ -17,7 +17,7 @@ Record the contracting entity, service, version, deployment mode, geography, int
 
 ## Build an evidence matrix
 
-For every claim record `provided`, `missing`, `conflicting`, or `not applicable`, plus document, page or URL, date, and owner.
+For every claim record `provided`, `missing`, `conflicting`, or `not applicable`, plus document, page or source address, date, and owner.
 
 Review:
 

@@ -4,8 +4,8 @@ Use this protocol for every legal classification, deadline, duty, exception, pro
 
 ## Source order
 
-1. Use the Lexbeam EU AI Act MCP to retrieve the versioned article summary and official EUR-Lex URL when available.
-2. Follow the official URL and read the complete decisive provision. The MCP article tool is a locator and summary, not a reproduction of the article text.
+1. Use the Lexbeam EU AI Act MCP to retrieve the versioned article summary and the official EUR-Lex source it names when available.
+2. Open that official source and read the complete decisive provision. The MCP article tool is a locator and summary, not a reproduction of the article text.
 3. Prefer the consolidated official text and identify the consolidation date.
 4. For amended wording, verify the amending act in the Official Journal.
 5. For a harmonised standard, verify the Commission implementing decision that publishes its reference in the Official Journal, its date, and any restriction. A harmonised standard is voluntary and presumes conformity only for the requirements it covers; its text is not law.
@@ -37,4 +37,4 @@ End substantive outputs with:
 
 > Source note: [connected MCP or embedded fallback], law reviewed as of [date]. Binding conclusions require fact-specific verification against the official text and applicable national and sector law.
 
-For maintenance and release review, test protected claims against [LEGAL-CLAIM-MATRIX.md](LEGAL-CLAIM-MATRIX.md).
+For maintenance and release review, test protected claims against `LEGAL-CLAIM-MATRIX.md` in this `references` folder.

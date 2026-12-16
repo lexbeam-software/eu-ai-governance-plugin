@@ -22,7 +22,7 @@ The GitHub release is the source of truth for this project. Copies distributed t
 
 ## License, warranty, and liability
 
-The project is licensed under the Apache License 2.0. The warranty disclaimer and limitation of liability in [LICENSE](LICENSE) apply according to their terms and only to the extent permitted by applicable law. Nothing in this notice excludes, limits, or predetermines liability where applicable law does not permit that result. This project makes no categorical claim about whether product-liability, professional-liability, consumer-protection, or other rules apply to a particular distribution or use.
+The project is licensed under the Apache License 2.0. The warranty disclaimer and limitation of liability in the LICENSE file of this project apply according to their terms and only to the extent permitted by applicable law. Nothing in this notice excludes, limits, or predetermines liability where applicable law does not permit that result. This project makes no categorical claim about whether product-liability, professional-liability, consumer-protection, or other rules apply to a particular distribution or use.
 
 ## Data and connected services
 

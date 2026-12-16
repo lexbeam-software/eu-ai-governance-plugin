@@ -7,7 +7,7 @@ description: Create, review, or organise EU AI Act governance evidence. Use for 
 
 Create an evidence map before drafting prose. Identify the system, version, intended purpose, actors, classification, applicable articles, owner, retention rule, source, approval, and change history for every artifact.
 
-Follow [LEGAL-SOURCE-PROTOCOL.md](../../references/LEGAL-SOURCE-PROTOCOL.md) and [AI-ACT-DECISION-MAP.md](../../references/AI-ACT-DECISION-MAP.md). Use `euaiact_annex_iv_checklist`, `euaiact_get_obligations`, and the versioned summary and official URL returned by `euaiact_get_article` when the Lexbeam EU AI Act MCP is available. Read the official full text for exact wording.
+Read and follow `LEGAL-SOURCE-PROTOCOL.md` and `AI-ACT-DECISION-MAP.md`, both in the `references` folder at the plugin root, two levels above this skill's folder. Use `euaiact_annex_iv_checklist`, `euaiact_get_obligations`, and the versioned summary and the official EUR-Lex source returned by `euaiact_get_article` when the Lexbeam EU AI Act MCP is available. Read the official full text for exact wording.
 
 ## Map evidence to the correct anchor
 
@@ -51,7 +51,7 @@ Do not call a folder “auditor-ready” merely because files exist. Test tracea
 
 For every requirement, record which standard was applied and of what kind:
 
-- **Harmonised standard with an Official Journal reference**: a presumption of conformity, only to the extent the standard covers the requirement. As of 20 October 2026 the only one is EN 18286:2026, for Article 17. Use the `euaiact://standards` resource when the Lexbeam EU AI Act MCP offers it; otherwise use section 7 of [AI-ACT-DECISION-MAP.md](../../references/AI-ACT-DECISION-MAP.md) and check the Official Journal for later references.
+- **Harmonised standard with an Official Journal reference**: a presumption of conformity, only to the extent the standard covers the requirement. As of 20 October 2026 the only one is EN 18286:2026, for Article 17. Use the standards resource of the Lexbeam EU AI Act MCP when it offers one; otherwise use section 7 of `AI-ACT-DECISION-MAP.md` in the `references` folder and check the Official Journal for later references.
 - **Other standard or specification** (ISO/IEC 42001, ISO 9001, ISO 13485, internal method): no presumption of conformity under the AI Act; record the solution adopted and why it meets the requirement. A standard harmonised under other Union law keeps its presumption there, for example EN ISO 13485 under the Medical Devices Regulation.
 
 As of 20 October 2026, no harmonised standard covers the Chapter III, Section 2 requirements. Annex IV point 7 therefore needs a detailed description of the solutions adopted for them, with the other standards applied, and the EU declaration of conformity (Annex V point 6) references the harmonised standards used and any common specification in relation to which conformity is declared.

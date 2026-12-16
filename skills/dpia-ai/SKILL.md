@@ -7,7 +7,7 @@ description: Run or review a GDPR data protection impact assessment for an AI sy
 
 Support the controller’s assessment; do not claim approval or legal advice. The controller remains accountable. If a DPO is designated, seek and document the DPO’s advice under GDPR Article 35(2); the GDPR does not make DPO approval a universal legal condition.
 
-Follow [LEGAL-SOURCE-PROTOCOL.md](../../references/LEGAL-SOURCE-PROTOCOL.md) for legal conclusions and source notes.
+Read and follow `LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder, for legal conclusions and source notes.
 
 ## Determine whether a DPIA is required
 
@@ -34,7 +34,7 @@ Test purpose specification, legal basis, data minimisation, accuracy, retention,
 
 Describe concrete harms, affected groups, likelihood, severity, uncertainty, and controls. Include discrimination, proxy effects, erroneous decisions, opacity, manipulation, security, data leakage, function creep, exclusion, chilling effects, feedback loops, and contestability where relevant.
 
-Distinguish inherent risk, control effectiveness, and residual risk. Link every mitigation to an owner, evidence, due date, and verification method.
+Distinguish inherent risk, control effectiveness, and residual risk. Tie every mitigation to an owner, evidence, due date, and verification method.
 
 ## Decide and escalate
 
@@ -45,7 +45,7 @@ Distinguish inherent risk, control effectiveness, and residual risk. Link every 
 
 ## Coordinate with the EU AI Act
 
-Read [AI-ACT-DECISION-MAP.md](../../references/AI-ACT-DECISION-MAP.md) and validate relevant articles through the Lexbeam EU AI Act MCP. Use provider information under Article 13 for the DPIA where Article 26(9) applies. Assess Article 27 FRIA scope separately. Cross-reference overlapping DPIA sections under Article 27(4); do not say a DPIA automatically replaces a FRIA.
+Read `AI-ACT-DECISION-MAP.md` in the same `references` folder and validate relevant articles through the Lexbeam EU AI Act MCP. Use provider information under Article 13 for the DPIA where Article 26(9) applies. Assess Article 27 FRIA scope separately. Cross-reference overlapping DPIA sections under Article 27(4); do not say a DPIA automatically replaces a FRIA.
 
 ## Output
 

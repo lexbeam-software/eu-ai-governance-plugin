@@ -1,17 +1,18 @@
 ---
+name: classify-ai-risk
 description: Classify an AI system under the current EU AI Act and produce a cited, role-specific obligations and evidence plan.
-argument-hint: "<system description | file | URL> [--lang en|de]"
+argument-hint: "<system description, file, or source page> [language: en or de]"
 ---
 
 # /eu-ai-governance:classify-ai-risk
 
-Classify the supplied system or GPAI model using the `ai-act-classification` skill. Follow [the legal source protocol](../references/LEGAL-SOURCE-PROTOCOL.md). See [connected sources](../CONNECTORS.md).
+Classify the supplied system or GPAI model using the `ai-act-classification` skill. Read and follow the legal source protocol (`LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder). See the connected sources in `CONNECTORS.md` at the plugin root.
 
 ## Workflow
 
 1. **Ingest evidence.** Read supplied descriptions and documents. Identify date, version, author, and whether each statement is fact, vendor claim, or assumption.
 2. **Ask only decisive questions.** Establish intended purpose, affected persons, decision effect, roles, geography, data, profiling, biometrics, synthetic content, workplace use, Annex I product-law context, and exact Annex III use.
-3. **Ground the analysis.** When available, call `euaiact_classify_system`; use `euaiact_get_article` for a versioned summary and official URL, then read the complete official provision; use `euaiact_assess_art6_3_exception` for a possible Annex III exception; call `euaiact_get_obligations` for provider and deployer roles only, map other actor duties from the official text, and call `euaiact_check_deadlines`.
+3. **Ground the analysis.** When available, call `euaiact_classify_system`; use `euaiact_get_article` for a versioned summary and the official EUR-Lex source, then read the complete official provision; use `euaiact_assess_art6_3_exception` for a possible Annex III exception; call `euaiact_get_obligations` for provider and deployer roles only, map other actor duties from the official text, and call `euaiact_check_deadlines`.
 4. **Apply every gate.** Scope and role; all Article 5 points; Article 6(1) including 1a to 1c; Article 6(2) and exact Annex III item; Article 6(3); Article 50; GPAI Articles 51 to 55; national and sector issues.
 5. **Challenge the answer.** Identify the strongest alternative classification and the fact or legal boundary that resolves it. Read the complete provision before making a negative legal claim.
 
@@ -29,4 +30,4 @@ Return:
 
 Use `not established on supplied facts` when evidence is incomplete. Do not claim certification, guaranteed compliance, or regulator acceptance.
 
-With `--lang de`, write idiomatic German with umlauts and preserve official EU-law terms and citations.
+When the arguments ask for German (language de), write idiomatic German with umlauts and preserve official EU-law terms and citations.

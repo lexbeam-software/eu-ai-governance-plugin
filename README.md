@@ -1,18 +1,12 @@
 # EU AI Governance Plugin
 
-![Version](https://img.shields.io/badge/version-1.2.5-blue)
-![License](https://img.shields.io/badge/license-Apache%202.0-green)
-![EU AI Act](https://img.shields.io/badge/legal%20baseline-6%20Aug%202026%20%C2%B7%20standards%2020%20Oct%202026-purple)
-![Platform](https://img.shields.io/badge/platform-Claude%20Code%20%2B%20Cowork-black)
-![Validate](https://github.com/lexbeam-software/eu-ai-governance-plugin/actions/workflows/validate.yml/badge.svg)
-
 Source-grounded EU AI Act governance for European in-house legal, compliance, privacy, security, and AI governance teams. Classify systems, coordinate DPIA and FRIA workflows, review vendors and policies, and assemble traceable evidence packs.
 
 [Website](https://lexbeam-software.github.io/eu-ai-governance-plugin/) · [Lawve](https://lawve.ai/@werner-plutat/plugin/eu-ai-governance) · [Issues](https://github.com/lexbeam-software/eu-ai-governance-plugin/issues)
 
 ## Why it is useful
 
-- Six bounded commands for recurring governance work
+- Six bounded slash commands for recurring governance work, each a skill you start by name
 - Six reusable skills with role-specific workflows
 - Current enacted-law map for Regulation (EU) 2024/1689 as amended by Regulation (EU) 2026/1744
 - Bundled connection to Lexbeam’s open EU AI Act MCP, when connected tools are supported and permitted, for versioned article summaries and official links, classification, deadlines, obligations, Article 6(3), Annex IV checks, and the status of harmonised standards
@@ -30,6 +24,8 @@ The plugin is listed in Claude's plugin directory and works in Claude Code and i
 It needs Claude Code or Cowork with plugin support and no other software. Connected MCP services are optional and may process selected context under their own terms; see [CONNECTORS.md](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/v1.2.2/CONNECTORS.md).
 
 ## Commands
+
+Since 1.2.6 each command is a skill in the plugin's `skills` folder that you start by name; you type it as before, with the same arguments.
 
 | Command | Outcome |
 |---|---|
@@ -94,7 +90,7 @@ The examples are fictional demonstrations, not current vendor findings or legal 
 
 ## Validate a contribution
 
-The contributor checks live on the [`tools` branch](https://github.com/lexbeam-software/eu-ai-governance-plugin/tree/tools), which explains how to run them against a checkout of `main`. The `Validate plugin` workflow runs them on every push and pull request.
+The contributor checks live on the [`tools` branch](https://github.com/lexbeam-software/eu-ai-governance-plugin/tree/tools), which explains how to run them against a checkout of `main`. Maintainers run them locally before every pull request to `main`.
 
 The validator checks component structure, versions, links, license presence, MCP configuration, exact legal anchors, and known stale-law phrases. Legal review remains necessary for substantive changes; use the [protected legal claim matrix](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/v1.2.2/references/LEGAL-CLAIM-MATRIX.md). Maintainers should also complete the [distribution checklist](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/tools/DISTRIBUTION-CHECKLIST.md) before publishing. The [changelog](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/tools/CHANGELOG.md) lives on the same branch.
 
@@ -106,7 +102,7 @@ GitHub releases are the source of truth. Before using a Lawve or other third-par
 
 What the plugin runs and sends:
 
-- Skills and commands are Markdown instructions for Claude. The plugin ships no hooks and runs no scripts on
+- Skills are Markdown instructions for Claude. The plugin ships no hooks and runs no scripts on
   your machine. The `main` branch holds Markdown, JSON and YAML only; the contributor check, the changelog and
   the contributor documents live on the `tools` branch and the website on `gh-pages`.
 - The one bundled connection is the Lexbeam EU AI Act MCP at `https://mcp.lexbeam.com/mcp`, with no login.

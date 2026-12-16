@@ -32,7 +32,7 @@ Missing evidence includes model and data documentation, bias testing, instructio
 
 Provider evidence should cover Articles 9 to 17, documentation keeping under Article 18, provider logs under Article 19, corrective action, conformity assessment under Article 43, declaration under Article 47, CE marking under Article 48, registration under Article 49, post-market monitoring under Article 72, and serious incidents under Article 73, subject to applicability and the operative date.
 
-Deployer controls should cover Article 26 instructions, competent human oversight, relevant and sufficiently representative input data where controlled, monitoring and suspension, at least six months of logs under its control unless other law provides otherwise, workplace notice under Article 26(7), DPIA linkage under Article 26(9), and affected-person notice under Article 26(11).
+Deployer controls should cover Article 26 instructions, competent human oversight, relevant and sufficiently representative input data where controlled, monitoring and suspension, at least six months of logs under its control unless other law provides otherwise, workplace notice under Article 26(7), DPIA coordination under Article 26(9), and affected-person notice under Article 26(11).
 
 An Article 27 FRIA is **not automatically mandatory for every private employer**. It applies only to the actors and systems listed in Article 27(1). The employers in this fictional example are not described as public-law bodies or private entities providing public services, and Annex III 4(a) is not one of the specific financial use cases in Article 27(1). A voluntary fundamental-rights assessment may still be valuable.
 

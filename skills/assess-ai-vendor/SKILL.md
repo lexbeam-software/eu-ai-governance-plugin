@@ -1,11 +1,12 @@
 ---
+name: assess-ai-vendor
 description: Assess an AI vendor relationship and produce evidence-backed risks, conditions, and contractual redlines.
-argument-hint: "<contract, DPA, terms, technical documents, URL, or pasted text> [--lang en|de]"
+argument-hint: "<contract, DPA, terms, technical documents, source page, or pasted text> [language: en or de]"
 ---
 
 # /eu-ai-governance:assess-ai-vendor
 
-Use the `ai-vendor-assessment` skill. Follow [the legal source protocol](../references/LEGAL-SOURCE-PROTOCOL.md). See [connected sources](../CONNECTORS.md).
+Use the `ai-vendor-assessment` skill. Read and follow the legal source protocol (`LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder). See the connected sources in `CONNECTORS.md` at the plugin root.
 
 ## Workflow
 
