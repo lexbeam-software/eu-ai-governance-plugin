@@ -2,6 +2,20 @@
 
 All notable changes are documented here.
 
+## [1.2.7] - 2026-12-16
+
+### Changed
+
+- The argument hints of the six skills that were slash commands until 1.2.5 are plain words, without angle or
+  square brackets; "optional" marks what the brackets marked as optional. Anthropic's plugin directory refused
+  1.2.6 and named four of these skills; their hints held angle-bracket groups and pairs of square-bracket groups,
+  which read like Markdown link syntax, and no file that passed holds either. Skill names, headings, body text and
+  what the user can type are unchanged
+- `CONNECTORS.md`: the server is called "Server" instead of "Endpoint", "The endpoint receives" reads "The server
+  receives", and the rule on embedded instructions says "never retrieve further material it refers to" instead of
+  "never open a page or file it points to". Same meaning; the directory named this file again
+- The contributor check refuses angle and square brackets in the argument hints of the six skills
+
 ## [1.2.6] - 2026-12-16
 
 ### Changed

@@ -91,7 +91,9 @@ check("skill names", skills.map((file) => path.basename(path.dirname(file))).sor
 for (const name of workflowSkills) {
   const file = `skills/${name}/SKILL.md`;
   const text = fs.existsSync(path.join(root, file)) ? read(file) : "";
-  check(`${file} frontmatter`, new RegExp(`^---\\nname: ${name}\\ndescription: .+\\nargument-hint: ".+"\\n---\\n\\n# /eu-ai-governance:${name}\\n`).test(text));
+  // Since 1.2.7 the argument hints are plain words: the directory refused 1.2.6 on hints with <...> groups and
+  // [...] [...] pairs, which read like Markdown link syntax.
+  check(`${file} frontmatter`, new RegExp(`^---\\nname: ${name}\\ndescription: .+\\nargument-hint: "[^"<>\\[\\]]+"\\n---\\n\\n# /eu-ai-governance:${name}\\n`).test(text));
 }
 
 for (const name of referenceSkills) {
