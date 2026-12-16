@@ -1,7 +1,7 @@
 ---
 name: review-ai-policy
 description: Review or draft an AI governance policy with current EU AI Act roles, controls, evidence, and escalation paths.
-argument-hint: "<policy file or text> [draft] [language: en or de]"
+argument-hint: "policy file or text; optional draft; optional language en or de"
 ---
 
 # /eu-ai-governance:review-ai-policy

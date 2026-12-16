@@ -1,7 +1,7 @@
 ---
 name: generate-evidence-pack
 description: Compile traceable AI governance evidence into a scoped review pack without overstating completeness or compliance.
-argument-hint: "[systems: all, a system name, or category:<category>] [format: document, folder, or summary] [language: en or de]"
+argument-hint: "optional systems: all, a system name, or category plus a category name; optional format: document, folder, or summary; optional language en or de"
 ---
 
 # /eu-ai-governance:generate-evidence-pack
