@@ -6,7 +6,7 @@ argument-hint: "[inventory or evidence sources] [language: en or de]"
 
 # /eu-ai-governance:ai-act-status
 
-Assess organisational readiness using the `ai-act-compliance` skill. Follow the legal source protocol (`LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder). See the connected sources in `CONNECTORS.md` at the plugin root.
+Assess organisational readiness using the `ai-act-compliance` skill. Read and follow the legal source protocol (`LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder). See the connected sources in `CONNECTORS.md` at the plugin root.
 
 ## Workflow
 

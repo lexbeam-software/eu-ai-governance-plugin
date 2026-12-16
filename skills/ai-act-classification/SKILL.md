@@ -9,7 +9,7 @@ Support legal and compliance work; do not present the result as legal advice, ce
 
 ## Load the legal map
 
-Read `AI-ACT-DECISION-MAP.md` and follow `LEGAL-SOURCE-PROTOCOL.md`, both in the `references` folder at the plugin root, two levels above this skill's folder, before classifying. Use the Lexbeam EU AI Act MCP when available:
+Read `AI-ACT-DECISION-MAP.md` and `LEGAL-SOURCE-PROTOCOL.md`, both in the `references` folder at the plugin root, two levels above this skill's folder, and follow the protocol before classifying. Use the Lexbeam EU AI Act MCP when available:
 
 1. Call `euaiact_classify_system` with the known facts and structured signals.
 2. If Annex III may apply, call `euaiact_assess_art6_3_exception`; never auto-apply the exception.

@@ -7,7 +7,7 @@ description: Run or review a GDPR data protection impact assessment for an AI sy
 
 Support the controller’s assessment; do not claim approval or legal advice. The controller remains accountable. If a DPO is designated, seek and document the DPO’s advice under GDPR Article 35(2); the GDPR does not make DPO approval a universal legal condition.
 
-Follow `LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder, for legal conclusions and source notes.
+Read and follow `LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder, for legal conclusions and source notes.
 
 ## Determine whether a DPIA is required
 

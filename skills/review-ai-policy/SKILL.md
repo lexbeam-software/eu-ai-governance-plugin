@@ -6,7 +6,7 @@ argument-hint: "<policy file or text> [draft] [language: en or de]"
 
 # /eu-ai-governance:review-ai-policy
 
-Use the `ai-act-compliance` and `risk-management` skills. Follow the legal source protocol (`LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder).
+Use the `ai-act-compliance` and `risk-management` skills. Read and follow the legal source protocol (`LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder).
 
 ## Workflow
 

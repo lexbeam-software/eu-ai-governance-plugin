@@ -5,7 +5,7 @@ description: Assess and build an EU AI Act compliance programme. Use for invento
 
 # Build an EU AI Act compliance programme
 
-Follow `LEGAL-SOURCE-PROTOCOL.md` and read `AI-ACT-DECISION-MAP.md`, both in the `references` folder at the plugin root, two levels above this skill's folder. Retrieve deadlines and role-specific obligations from the Lexbeam EU AI Act MCP when available.
+Read and follow `LEGAL-SOURCE-PROTOCOL.md` and read `AI-ACT-DECISION-MAP.md`, both in the `references` folder at the plugin root, two levels above this skill's folder. Retrieve deadlines and role-specific obligations from the Lexbeam EU AI Act MCP when available.
 
 ## Establish the perimeter
 

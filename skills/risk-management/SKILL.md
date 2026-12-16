@@ -9,7 +9,7 @@ Separate three layers: legal requirements, organisational risk appetite, and ope
 
 ## Scope the system
 
-Record intended purpose, foreseeable misuse, actors, affected persons, lifecycle stage, model and data dependencies, environment, change history, and legal classification. Follow `LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder, for legal conclusions.
+Record intended purpose, foreseeable misuse, actors, affected persons, lifecycle stage, model and data dependencies, environment, change history, and legal classification. Read and follow `LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder, for legal conclusions.
 
 ## Identify risk
 

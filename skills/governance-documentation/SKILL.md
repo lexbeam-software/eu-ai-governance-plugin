@@ -7,7 +7,7 @@ description: Create, review, or organise EU AI Act governance evidence. Use for 
 
 Create an evidence map before drafting prose. Identify the system, version, intended purpose, actors, classification, applicable articles, owner, retention rule, source, approval, and change history for every artifact.
 
-Follow `LEGAL-SOURCE-PROTOCOL.md` and `AI-ACT-DECISION-MAP.md`, both in the `references` folder at the plugin root, two levels above this skill's folder. Use `euaiact_annex_iv_checklist`, `euaiact_get_obligations`, and the versioned summary and the official EUR-Lex source returned by `euaiact_get_article` when the Lexbeam EU AI Act MCP is available. Read the official full text for exact wording.
+Read and follow `LEGAL-SOURCE-PROTOCOL.md` and `AI-ACT-DECISION-MAP.md`, both in the `references` folder at the plugin root, two levels above this skill's folder. Use `euaiact_annex_iv_checklist`, `euaiact_get_obligations`, and the versioned summary and the official EUR-Lex source returned by `euaiact_get_article` when the Lexbeam EU AI Act MCP is available. Read the official full text for exact wording.
 
 ## Map evidence to the correct anchor
 
