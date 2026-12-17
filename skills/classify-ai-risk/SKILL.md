@@ -6,7 +6,7 @@ argument-hint: "system description, file, or source page; optional language en o
 
 # /eu-ai-governance:classify-ai-risk
 
-Classify the supplied system or GPAI model using the `ai-act-classification` skill. Read and follow the legal source protocol (`LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder). See the connected sources in `CONNECTORS.md` at the plugin root.
+Classify the supplied system or GPAI model using the `ai-act-classification` skill. Read and follow the legal source protocol (`LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder), including its section on connected sources.
 
 ## Workflow
 

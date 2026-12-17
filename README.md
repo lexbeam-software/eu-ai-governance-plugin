@@ -21,7 +21,7 @@ The project supports professional judgment. It does not certify compliance or re
 
 The plugin is listed in Claude's plugin directory and works in Claude Code and in Cowork. The steps for each route are on the [website](https://lexbeam-software.github.io/eu-ai-governance-plugin/). Start with `/eu-ai-governance:ai-act-status`, or `/eu-ai-governance:classify-ai-risk` with a description of the system.
 
-It needs Claude Code or Cowork with plugin support and no other software. Connected MCP services are optional and may process selected context under their own terms; see [CONNECTORS.md](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/v1.2.2/CONNECTORS.md).
+It needs Claude Code or Cowork with plugin support and no other software. Connected MCP services are optional and may process selected context under their own terms; see the connected sources section of the legal source protocol in the `references` folder.
 
 ## Commands
 
@@ -111,7 +111,7 @@ What the plugin runs and sends:
   statelessly: it stores no tool arguments or results, sets no cookies and runs no analytics. It is hosted
   by Railway. Privacy policy: [PRIVACY.md](https://github.com/lexbeam-software/eu-ai-act-mcp/blob/main/PRIVACY.md).
 - Nothing else leaves your session through the plugin. Organisational sources such as Slack or Microsoft 365
-  are never connected by the plugin; see [CONNECTORS.md](https://github.com/lexbeam-software/eu-ai-governance-plugin/blob/v1.2.2/CONNECTORS.md).
+  are never connected by the plugin; see the connected sources section of the legal source protocol in the `references` folder.
 - Keep personal, confidential and privileged information out of tool arguments; the tools do not need it.
   Without the connection the skills work from their embedded references, and nothing reaches Lexbeam.
 

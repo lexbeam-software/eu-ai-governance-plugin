@@ -1,8 +1,7 @@
 {
   "name": "lexbeam",
   "owner": {
-    "name": "Lexbeam Software",
-    "email": "info@lexbeam.com"
+    "name": "Lexbeam Software"
   },
   "description": "Lexbeam plugin marketplace. EU AI Act and DACH regulatory tooling for Claude Code.",
   "plugins": [
@@ -16,8 +15,7 @@
       "keywords": ["eu-ai-act", "compliance", "dach", "governance", "legal-tech", "dpia", "fria", "ai-act"],
       "category": "compliance",
       "author": {
-        "name": "Lexbeam Software",
-        "email": "info@lexbeam.com"
+        "name": "Lexbeam Software"
       }
     }
   ]
