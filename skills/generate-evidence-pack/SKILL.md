@@ -6,7 +6,7 @@ argument-hint: "optional systems: all, a system name, or category plus a categor
 
 # /eu-ai-governance:generate-evidence-pack
 
-Use the `governance-documentation` skill and the connected sources in `CONNECTORS.md` at the plugin root, two levels above this skill's folder. Ask permission before retrieving organisational material not already placed in scope.
+Use the `governance-documentation` skill and the connected sources section of the legal source protocol (`LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder). Ask permission before retrieving organisational material not already placed in scope.
 
 ## Workflow
 
