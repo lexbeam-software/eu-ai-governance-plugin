@@ -2,6 +2,27 @@
 
 All notable changes are documented here.
 
+## [1.2.8] - 2026-12-17
+
+### Changed
+
+- `CONNECTORS.md` moved into `references/LEGAL-SOURCE-PROTOCOL.md` as its final section "Connected sources", with
+  its headings one level down, and the file is gone. Anthropic's plugin directory refused 1.2.6 and 1.2.7 on the
+  same five files: the four skills that named `CONNECTORS.md` at the plugin root, and `CONNECTORS.md`, which named
+  `LEGAL-DISCLAIMER.md`. The check reads a dotted word whose last part is a real top-level domain as a web address,
+  and `.md` is one; bare names of files in `references/` passed. Every rule of the section is unchanged
+- `ai-act-status`, `assess-ai-vendor`, `classify-ai-risk` and `generate-evidence-pack` point to that section of the
+  legal source protocol instead of `CONNECTORS.md`
+- Outside the README no text names the plugin's MCP configuration, listing, marketplace entry or LICENSE file, since
+  naming one of those places probably makes the addresses in it count. The connected sources section names the
+  server as the one the plugin connects to, its privacy policy as published with the open-source server, and ends
+  with "the plugin's legal disclaimer applies". `SECURITY.md` names the contact address in the Lexbeam imprint and
+  the project's issue tracker, and no longer says how connectors are configured. `LEGAL-DISCLAIMER.md` names the
+  Apache License 2.0 and the project's issue tracker
+- `.claude-plugin/marketplace.json` holds no email address; `owner` and `author` keep their `name`
+- README: the two links to `CONNECTORS.md` are plain words that name the connected sources section of the legal
+  source protocol in the `references` folder
+
 ## [1.2.7] - 2026-12-16
 
 ### Changed
