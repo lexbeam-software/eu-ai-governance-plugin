@@ -9,8 +9,6 @@
       "name": "eu-ai-governance",
       "source": "./",
       "description": "Source-grounded EU AI Act governance: classification, DPIA and FRIA workflows, vendor review, policy review, and evidence packs, with fact-specific DACH escalation.",
-      "homepage": "https://lexbeam-software.github.io/eu-ai-governance-plugin/",
-      "repository": "https://github.com/lexbeam-software/eu-ai-governance-plugin",
       "license": "Apache-2.0",
       "keywords": ["eu-ai-act", "compliance", "dach", "governance", "legal-tech", "dpia", "fria", "ai-act"],
       "category": "compliance",
