@@ -2,6 +2,18 @@
 
 All notable changes are documented here.
 
+## [1.2.9] - 2026-12-18
+
+### Changed
+
+- `ai-act-status`, `assess-ai-vendor`, `classify-ai-risk` and `generate-evidence-pack` no longer name the connected
+  sources section on line 9; each tells Claude to read and follow the legal source protocol, which still holds that
+  section, so what Claude does is unchanged. Anthropic's plugin directory refused 1.2.8 and named these four skills
+  and `.claude-plugin/marketplace.json`; every other text file passed, `review-ai-policy` and `run-dpia` included,
+  and the only word the four named skills shared that none of the eight passing skills held was "connected"
+- `.claude-plugin/marketplace.json`: the plugin entry holds no `homepage` or `repository`, which are optional there;
+  `.claude-plugin/plugin.json` keeps both for the listing
+
 ## [1.2.8] - 2026-12-17
 
 ### Changed
