@@ -6,7 +6,7 @@ argument-hint: "contract, DPA, terms, technical documents, source page, or paste
 
 # /eu-ai-governance:assess-ai-vendor
 
-Use the `ai-vendor-assessment` skill. Read and follow the legal source protocol (`LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder), including its section on connected sources.
+Use the `ai-vendor-assessment` skill. Read and follow the legal source protocol (`LEGAL-SOURCE-PROTOCOL.md` in the `references` folder at the plugin root, two levels above this skill's folder).
 
 ## Workflow
 
